@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Hidden Animal</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: #9e9e9e;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+button {
+    padding: 8px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.shuffle { background: #2196F3; }
+.restart { background: #ff9800; display: none; }
+
+.grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 190px);
+    gap: 25px;
+    justify-content: center;
+}
+
+.card {
+    width: 190px;
+    height: 140px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.front {
+    background: #777;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+.back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<h1>У тебя <span id="tries"></span> попытки</h1>
+
+<button class="shuffle" onclick="shuffle()">Перемешать</button>
+<button class="restart" id="restartBtn" onclick="restart()">Играть заново</button>
+
+<div class="grid" id="grid"></div>
+
+<h2 id="msg"></h2>
+
+<script>
+let tries = 5;
+
+let images = [
+    "https://picsum.photos/id/237/300/200",
+    "https://picsum.photos/id/433/300/200",
+    "https://picsum.photos/id/593/300/200",
+    "https://picsum.photos/id/659/300/200",
+    "https://picsum.photos/id/718/300/200",
+    "https://picsum.photos/id/783/300/200"
+];
+
+let correct = Math.floor(Math.random() * images.length);
+
+function create() {
+    let grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    images.forEach((src, index) => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        card.onclick = () => clickCard(card, index);
+
+        card.innerHTML = `
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img src="${src}">
+                </div>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+}
+
+function clickCard(card, index) {
+    if (tries <= 0 || card.classList.contains("flipped")) return;
+
+  
+    card.classList.add("flipped");
+
+    if (index === correct) {
+        document.getElementById("msg").innerText = "Ты выиграл!";
+        document.getElementById("msg").style.color = "green";
+        document.getElementById("restartBtn").style.display = "inline-block";
+    } else {
+        tries--;
+        document.getElementById("tries").innerText = tries;
+
+        if (tries === 0) {
+            document.getElementById("msg").innerText = "Ты проиграл!";
+            document.getElementById("msg").style.color = "red";
+            document.getElementById("restartBtn").style.display = "inline-block";
+        }
+    }
+}
+
+function shuffle() {
+    images.sort(() => Math.random() - 10);
+    correct = Math.floor(Math.random() * images.length);
+    create();
+}
+
+function restart() {
+    tries = 3;
+    document.getElementById("tries").innerText = tries;
+    document.getElementById("msg").innerText = "";
+    document.getElementById("restartBtn").style.display = "none";
+
+    shuffle();
+}
+
+create();
+</script>
+
+</body>
+</html>

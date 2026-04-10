@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Найди животное</title>
+
+<style>
+body{
+    background: linear-gradient(90deg, pink, lightblue);
+    text-align: center;
+    font-family: Arial;
+}
+
+h1{ color: purple; }
+
+.grid{
+    width: 650px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    perspective: 1000px;
+}
+
+.card{ height: 160px; cursor: pointer; }
+
+.inner{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: 0.6s;
+}
+
+.card.open .inner{
+    transform: rotateY(180deg);
+}
+
+.front, .back{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    backface-visibility: hidden;
+}
+
+.front{ background: black; }
+
+.back{
+    transform: rotateY(180deg);
+}
+
+.back img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+button{
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: purple;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Найди животное</h1>
+<h2 id="task"></h2>
+<p id="tries">Попытки: 5</p>
+
+<div class="grid" id="grid"></div>
+<button onclick="restart()">Заново</button>
+
+<script>
+
+// ЧЁТКОЕ СООТВЕТСТВИЕ
+const animals = [
+    {
+        name:"Кот",
+        img:"https://images.unsplash.com/photo-1518791841217-8f162f1e1131"
+    },
+    {
+        name:"Собака",
+        img:"https://images.unsplash.com/photo-1517849845537-4d257902454a"
+    },
+    {
+        name:"Лиса",
+        img:"https://images.unsplash.com/photo-1474511320723-9a56873867b5"
+    },
+    {
+        name:"Кролик",
+        img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308"
+    },
+    {
+        name:"Панда",
+        img:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7"
+    },
+    {
+        name:"Обезьяна",
+        img:"https://images.unsplash.com/photo-1540573133985-87b6da6d54a9"
+    }
+].map(a => ({...a, found:false}));
+
+let current = null;
+let tries = 5;
+
+const grid = document.getElementById("grid");
+
+function shuffle(arr){
+    return arr.sort(()=>Math.random()-0.5);
+}
+
+function setTask(){
+    const remaining = animals.filter(a => !a.found);
+
+    if(remaining.length === 0){
+        document.getElementById("task").innerText = "🎉 Ты нашёл всех!";
+        return;
+    }
+
+    current = remaining[Math.floor(Math.random()*remaining.length)];
+    document.getElementById("task").innerText = "Найди: " + current.name;
+}
+
+function createGame(){
+    grid.innerHTML = "";
+    shuffle(animals);
+
+    animals.forEach(animal=>{
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const inner = document.createElement("div");
+        inner.className = "inner";
+
+        const front = document.createElement("div");
+        front.className = "front";
+
+        const back = document.createElement("div");
+        back.className = "back";
+
+        const img = document.createElement("img");
+        img.src = animal.img;
+
+        back.appendChild(img);
+        inner.appendChild(front);
+        inner.appendChild(back);
+        card.appendChild(inner);
+
+        card.onclick = () => clickCard(card, animal);
+
+        grid.appendChild(card);
+    });
+
+    setTask();
+}
+
+function clickCard(card, animal){
+    if(card.classList.contains("open") || animal.found) return;
+
+    card.classList.add("open");
+
+    if(animal.name === current.name){
+        animal.found = true;
+        setTask();
+    } else {
+        tries--;
+        document.getElementById("tries").innerText = "Попытки: " + tries;
+
+        setTimeout(()=>{
+            card.classList.remove("open");
+        },800);
+
+        if(tries <= 0){
+            revealAll();
+        } else {
+            setTask();
+        }
+    }
+}
+
+function revealAll(){
+    document.querySelectorAll(".card").forEach(c=>{
+        c.classList.add("open");
+    });
+
+    setTimeout(()=>{
+        alert("Ты проиграл!");
+    },300);
+}
+
+function restart(){
+    tries = 5;
+    document.getElementById("tries").innerText = "Попытки: " + tries;
+
+    animals.forEach(a => a.found = false);
+
+    createGame();
+}
+
+createGame();
+
+</script>
+
+</body>
+</html>

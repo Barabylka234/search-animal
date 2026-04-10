@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<style>
+		.box{
+			height: 100px;
+			width: 100px;
+			background-color: blue;
+			transition: 1s;
+			text-align: center;
+			font-size: 30px;
+			border:1px solid black;
+		}
+	</style>
+</head>
+<body>
+	<h1>Все операции выполняются с цифрой 5</h1>
+	<div style="display: flex">
+		<div class="box plus"> + </div>
+		<div class="box minus"> - </div>
+		<div class="box umnozh"> * </div>
+		<div class="box delenie"> : </div>
+	</div>
+	<h1 class="chislo"></h1>
+<script>
+let number = 100; 
+let goal = 5;
+
+let chislo = document.querySelector(".chislo");
+chislo.innerHTML = number;
+
+let plus = document.querySelector(".plus");
+let minus = document.querySelector(".minus");
+let umnozh = document.querySelector(".umnozh");
+let delenie = document.querySelector(".delenie");
+
+plus.onclick = function() {
+    number += 5;
+    update();
+}
+
+minus.onclick = function() {
+    number -= 5;
+    update();
+}
+
+umnozh.onclick = function() {
+    number *= 5;
+    update();
+}
+
+delenie.onclick = function() {
+    number = Math.floor(number / 5);
+    update();
+}
+
+function update() {
+    chislo.innerHTML = number;
+
+    if(number === goal) {
+        setTimeout(() => {
+            alert("Победа!");
+            resetGame();
+        }, 200);
+    }
+}
+
+function resetGame() {
+    number = Math.floor(Math.random() * 200) + 50;
+    chislo.innerHTML = number;
+}
+</script>
+</body>
+</html>

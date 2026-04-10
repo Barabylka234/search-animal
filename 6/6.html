@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Куб</title>
+<style>
+  body {
+    background: #ddd;
+    padding: 20px;
+  }
+
+  .box {
+    width: 150px;
+    height: 150px;
+    background: blue;
+    transition: 0.3s; 
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="box" id="box"></div><br>
+
+<button onclick="increase()">Увеличь меня</button>
+<button onclick="decrease()">Уменьши меня</button>
+
+<script>
+  let size = 150;
+
+  function increase() {
+    size += 19;
+    box.style.width = size + "px";
+    box.style.height = size + "px";
+  }
+
+  function decrease() {
+    size -= 19;
+    if (size < 20) size = 20; 
+    box.style.width = size + "px";
+    box.style.height = size + "px";
+  }
+</script>
+
+</body>
+</html>

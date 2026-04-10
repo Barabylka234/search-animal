@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Плавный куб</title>
+<style>
+  .box {
+    width: 150px;             
+    height: 150px;
+    background: orange;
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    cursor: pointer;
+    transition: 0.7s ease;     
+    border-radius: 10px;      
+  }
+</style>
+</head>
+<body>
+
+<div class="box" id="box"></div>
+
+<script>
+  let box = document.getElementById("box");
+  let x = 50;
+
+  box.onclick = function () {
+    x += 50;
+    box.style.left = x + "px";
+  };
+</script>
+
+</body>
+</html>
